@@ -1,0 +1,127 @@
+PerpustakaanAulia
+│
+├── app
+│   ├── Http
+│   │   ├── Controllers
+│   │   │   ├── AuthController.php
+│   │   │   ├── BukuController.php
+│   │   │   ├── DashboardController.php
+│   │   │   ├── DendaController.php
+│   │   │   ├── KategoriController.php
+│   │   │   ├── LaporanController.php
+│   │   │   ├── LoginPeminjamController.php
+│   │   │   ├── PeminjamanController.php
+│   │   │   ├── PengembalianController.php
+│   │   │   ├── PenerbitController.php
+│   │   │   ├── RakController.php
+│   │   │   ├── SuratBebasPustakaController.php
+│   │   │   ├── UserController.php
+│   │   │   └── WelcomeController.php
+│   │   │
+│   │   └── Middleware
+│   │       └── CekLogin.php
+│   │
+│   └── Models
+│       ├── Buku.php
+│       ├── Denda.php
+│       ├── DetailPeminjaman.php
+│       ├── Kategori.php
+│       ├── Peminjam.php
+│       ├── Peminjaman.php
+│       ├── Penerbit.php
+│       ├── Pengembalian.php
+│       ├── Rak.php
+│       ├── SuratBebasPustaka.php
+│       └── User.php
+│
+├── bootstrap
+├── config
+│
+├── database
+│   ├── migrations
+│   │   ├── create_perpustakaan_tables.php
+│   │   ├── add_jumlah_to_peminjaman.php
+│   │   ├── create_detail_peminjaman_table.php
+│   │   └── remove_bukuid_jumlah_from_peminjaman.php
+│   │
+│   └── seeders
+│       ├── DatabaseSeeder.php
+│       └── SeederAulia.php
+│
+├── public
+│   ├── coverbuku
+│   ├── dist
+│   ├── plugins
+│   ├── favicon.ico
+│   ├── index.php
+│   └── robots.txt
+│
+├── resources
+│   └── views
+│       ├── auth
+│       │   ├── login.blade.php
+│       │   └── loginpeminjam.blade.php
+│       │
+│       ├── buku
+│       │   └── index.blade.php
+│       │
+│       ├── dashboard
+│       │   ├── admin.blade.php
+│       │   ├── peminjam.blade.php
+│       │   └── petugas.blade.php
+│       │
+│       ├── denda
+│       │   └── index.blade.php
+│       │
+│       ├── kategori
+│       │   └── index.blade.php
+│       │
+│       ├── laporan
+│       │   ├── buku.blade.php
+│       │   ├── denda.blade.php
+│       │   ├── peminjaman.blade.php
+│       │   └── pengembalian.blade.php
+│       │
+│       ├── layouts
+│       │   ├── app.blade.php
+│       │   ├── apppeminjam.blade.php
+│       │   ├── navbar.blade.php
+│       │   ├── sidebar.blade.php
+│       │   ├── sidebaradmin.blade.php
+│       │   ├── sidebarpetugas.blade.php
+│       │   └── sidebarpeminjam.blade.php
+│       │
+│       ├── peminjam
+│       │   ├── bukusaya.blade.php
+│       │   ├── profil.blade.php
+│       │   └── riwayat.blade.php
+│       │
+│       ├── peminjaman
+│       │   └── index.blade.php
+│       │
+│       ├── penerbit
+│       │   └── index.blade.php
+│       │
+│       ├── pengembalian
+│       │   └── index.blade.php
+│       │
+│       ├── rak
+│       │   └── index.blade.php
+│       │
+│       ├── suratbebaspustaka
+│       │   └── index.blade.php
+│       │
+│       ├── user
+│       │   ├── dashboard.blade.php
+│       │   └── index.blade.php
+│       │
+│       └── welcome.blade.php
+│
+├── routes
+│   ├── console.php
+│   └── web.php
+│
+├── .env
+├── artisan
+├── composer.json
+└── package.json
