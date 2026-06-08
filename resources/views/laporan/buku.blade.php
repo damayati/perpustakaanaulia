@@ -4,82 +4,196 @@
 
 <div class="card">
 
-    <div class="card-header bg-primary">
+```
+<div class="card-header bg-primary">
+    <h3 class="card-title">
+        Laporan Data Buku
+    </h3>
+</div>
 
-        <h3 class="card-title">
-            Laporan Data Buku
-        </h3>
+<div class="card-body">
+
+    <div class="text-center mb-4">
+
+        <h2 class="font-weight-bold mb-1">
+            SMK NEGERI 1 KARANG BARU
+        </h2>
+
+        <h5 class="mb-3">
+            SISTEM INFORMASI PERPUSTAKAAN
+        </h5>
+
+        <h4 class="font-weight-bold">
+            LAPORAN DATA BUKU
+        </h4>
 
     </div>
 
-    <div class="card-body">
+    <hr>
 
-        <div class="text-center mb-4">
+    <div class="row mb-3">
 
-            <h3>LAPORAN DATA BUKU</h3>
+        <div class="col-md-6">
 
-            <p>SISTEM INFORMASI PERPUSTAKAAN</p>
+            <table border="0">
 
-            <hr>
+                <tr>
+                    <td width="150"><b>Periode Laporan</b></td>
+                    <td width="10">:</td>
+                    <td>Tahun {{ date('Y') }}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Tanggal Cetak</b></td>
+                    <td>:</td>
+                    <td>{{ date('d F Y') }}</td>
+                </tr>
+
+            </table>
 
         </div>
 
-        <div class="mb-3">
+    </div>
 
-            <button onclick="window.print()"
-                class="btn btn-danger">
+    <div class="mb-3 no-print">
 
-                <i class="fas fa-print"></i>
-                Cetak Laporan
+        <button onclick="window.print()"
+            class="btn btn-danger">
 
-            </button>
+            <i class="fas fa-print"></i>
+            Cetak Laporan
 
-        </div>
-
-        <table class="table table-bordered table-striped">
-
-            <thead>
-
-                <tr>
-
-                    <th>No</th>
-                    <th>Kode Buku</th>
-                    <th>Judul</th>
-                    <th>Penulis</th>
-                    <th>Kategori</th>
-                    <th>Penerbit</th>
-                    <th>Rak</th>
-                    <th>Stok</th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach($buku as $item)
-
-                <tr>
-
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $item->kodebuku }}</td>
-                    <td>{{ $item->judul }}</td>
-                    <td>{{ $item->penulis }}</td>
-                    <td>{{ $item->namakategori }}</td>
-                    <td>{{ $item->namapenerbit }}</td>
-                    <td>{{ $item->namarak }}</td>
-                    <td>{{ $item->stok }}</td>
-
-                </tr>
-
-                @endforeach
-
-            </tbody>
-
-        </table>
+        </button>
 
     </div>
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+
+                <th>No</th>
+                <th>Kode Buku</th>
+                <th>Judul</th>
+                <th>Penulis</th>
+                <th>Kategori</th>
+                <th>Penerbit</th>
+                <th>Rak</th>
+                <th>Stok</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach($buku as $item)
+
+            <tr>
+
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $item->kodebuku }}</td>
+                <td>{{ $item->judul }}</td>
+                <td>{{ $item->penulis }}</td>
+                <td>{{ $item->namakategori }}</td>
+                <td>{{ $item->namapenerbit }}</td>
+                <td>{{ $item->namarak }}</td>
+                <td>{{ $item->stok }}</td>
+
+            </tr>
+
+            @endforeach
+
+        </tbody>
+
+    </table>
+
+    <br><br>
+
+    <div style="width:300px; float:right; text-align:center;">
+
+        <p>
+            Karang Baru,
+            {{ date('d F Y') }}
+        </p>
+
+        <p>
+            Mengetahui,
+        </p>
+
+        <br><br><br>
+
+        <p>
+            ______________________
+        </p>
+
+        <p>
+            Admin Perpustakaan
+        </p>
+
+    </div>
+
+    <div style="clear:both;"></div>
 
 </div>
+```
+
+</div>
+
+<style>
+
+.table thead th{
+    background:#1f2d3d !important;
+    color:white !important;
+    text-align:center;
+    vertical-align:middle;
+    font-weight:bold;
+}
+
+.table tbody td{
+    vertical-align:middle;
+}
+
+@media print {
+
+    .no-print,
+    .card-header,
+    .main-sidebar,
+    .main-header,
+    .content-header,
+    .btn {
+        display:none !important;
+    }
+
+    thead{
+        display:table-header-group;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,
+    td{
+        border:1px solid #000 !important;
+        padding:8px !important;
+    }
+
+    .table thead th{
+        background:#1f2d3d !important;
+        color:white !important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    body{
+        background:#fff !important;
+    }
+
+}
+
+</style>
 
 @endsection

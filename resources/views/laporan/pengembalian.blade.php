@@ -17,15 +17,47 @@
 
     <div class="text-center mb-4">
 
-        <h3>LAPORAN PENGEMBALIAN</h3>
+        <h2 class="font-weight-bold mb-1">
+            SMK NEGERI 1 KARANG BARU
+        </h2>
 
-        <p>SISTEM INFORMASI PERPUSTAKAAN</p>
+        <h5 class="mb-3">
+            SISTEM INFORMASI PERPUSTAKAAN
+        </h5>
 
-        <hr>
+        <h4 class="font-weight-bold">
+            LAPORAN PENGEMBALIAN
+        </h4>
 
     </div>
 
-    <div class="mb-3">
+    <hr>
+
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+
+            <table border="0">
+
+                <tr>
+                    <td width="150"><b>Periode Laporan</b></td>
+                    <td width="10">:</td>
+                    <td>Tahun {{ date('Y') }}</td>
+                </tr>
+
+                <tr>
+                    <td><b>Tanggal Cetak</b></td>
+                    <td>:</td>
+                    <td>{{ date('d F Y') }}</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="mb-3 no-print">
 
         <button onclick="window.print()"
             class="btn btn-danger">
@@ -113,9 +145,87 @@
 
     </table>
 
+    <br><br>
+
+    <div style="width:300px; float:right; text-align:center;">
+
+        <p>
+            Karang Baru,
+            {{ date('d F Y') }}
+        </p>
+
+        <p>
+            Mengetahui,
+        </p>
+
+        <br><br><br>
+
+        <p>
+            ______________________
+        </p>
+
+        <p>
+            Admin Perpustakaan
+        </p>
+
+    </div>
+
+    <div style="clear:both;"></div>
+
 </div>
 ```
 
 </div>
+
+<style>
+
+.table thead th{
+    background:#1f2d3d !important;
+    color:white !important;
+    text-align:center;
+    vertical-align:middle;
+    font-weight:bold;
+}
+
+.table tbody td{
+    vertical-align:middle;
+}
+
+@media print {
+
+    .no-print,
+    .card-header,
+    .main-sidebar,
+    .main-header,
+    .content-header,
+    .btn {
+        display:none !important;
+    }
+
+    thead{
+        display:table-header-group;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+
+    th,
+    td{
+        border:1px solid #000 !important;
+        padding:8px !important;
+    }
+
+    .table thead th{
+        background:#1f2d3d !important;
+        color:white !important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+}
+
+</style>
 
 @endsection
